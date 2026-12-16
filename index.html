@@ -1,96 +1,936 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CarePoint Clinic | Appointment Management</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePoint Clinic</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background-color: #f4f8f8;
+            color: #18343b;
+        }
+
+        /* Navigation */
+        header {
+            background: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #dce6e8;
+        }
+
+        .logo {
+            color: #087f8c;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #536970;
+            margin: 0 10px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #087f8c;
+        }
+
+        .badge {
+            background: #eaf5f5;
+            color: #087f8c;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1050px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .active-page {
+            display: block;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin: 0 0 8px;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin-top: 0;
+        }
+
+        p {
+            color: #66787e;
+            font-size: 13px;
+        }
+
+        /* Buttons */
+        .btn {
+            background: #087f8c;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #066670;
+        }
+
+        /* Cards */
+        .box, .card {
+            background: white;
+            border: 1px solid #dce6e8;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .box {
+            margin-bottom: 20px;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .card h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        /* Forms */
+        .form-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .field {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd8db;
+            border-radius: 5px;
+        }
+
+        #formMessage {
+            margin-left: 10px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* Appointment Table */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 13px;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid #e4ecee;
+        }
+
+        th {
+            background: #f7fafa;
+            color: #536970;
+        }
+
+        .status {
+            padding: 5px 9px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .Scheduled {
+            background: #eaf3ff;
+            color: #2864a8;
+        }
+
+        .Completed {
+            background: #e7f6ed;
+            color: #23804a;
+        }
+
+        .Cancelled {
+            background: #fff0ef;
+            color: #c34c47;
+        }
+
+        /* Lists */
+        .list-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #edf1f2;
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .doc-card p {
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #71838a;
+            font-size: 12px;
+        }
+
+        /* Mobile Design */
+        @media (max-width: 650px) {
+            header {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            nav {
+                order: 3;
+                width: 100%;
+            }
+
+            nav a {
+                margin: 0 8px 0 0;
+            }
+
+            .top-bar {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <header class="topbar">
-    <a class="logo" href="#"><span class="logo-icon">+</span> CarePoint</a>
+
+<!-- Navigation Bar -->
+<header>
+    <div class="logo" onclick="showPage('dashboardPage')">
+        + CarePoint Clinic
+    </div>
+
     <nav>
-      <a href="#dashboard">Dashboard</a>
-      <a href="#appointments">Appointments</a>
-      <a href="#patients">Patients</a>
-      <a href="#doctors">Doctors</a>
+        <a id="nav-dashboardPage" class="active"
+           onclick="showPage('dashboardPage')">Dashboard</a>
+
+        <a id="nav-doctorsPage"
+           onclick="showPage('doctorsPage')">Doctors</a>
+
+        <a id="nav-aboutPage"
+           onclick="showPage('aboutPage')">About</a>
     </nav>
-    <span class="admin">Admin</span>
-  </header>
 
-  <main class="container">
-    <section class="welcome" id="dashboard">
-      <div>
-        <p class="small-label">CLINIC MANAGEMENT SYSTEM</p>
-        <h1>Clinic dashboard</h1>
-        <p class="muted">Manage patients, doctors and appointments in one place.</p>
-      </div>
-      <button class="button" id="showFormButton">+ Add appointment</button>
-    </section>
+    <span class="badge">Admin</span>
+</header>
 
-    <section class="stats">
-      <article class="stat-card"><p>Total appointments</p><h2 id="totalCount">0</h2></article>
-      <article class="stat-card"><p>Scheduled</p><h2 id="scheduledCount">0</h2></article>
-      <article class="stat-card"><p>Completed</p><h2 id="completedCount">0</h2></article>
-      <article class="stat-card"><p>Cancelled</p><h2 id="cancelledCount">0</h2></article>
-    </section>
 
-    <section class="panel form-panel" id="appointmentFormSection">
-      <div class="section-heading">
-        <div><h2>Book an appointment</h2><p class="muted">Enter the patient and appointment details below.</p></div>
-        <button class="close-button" id="hideFormButton" aria-label="Hide form">×</button>
-      </div>
-      <form id="appointmentForm">
-        <div class="form-grid">
-          <label>Patient name<input type="text" id="patientName" placeholder="e.g. Ahmed Khan" required></label>
-          <label>Phone number<input type="tel" id="patientPhone" placeholder="e.g. 03001234567" required></label>
-          <label>Doctor
-            <select id="doctorName" required>
-              <option value="">Select a doctor</option>
-              <option>Dr. Sarah Ahmed</option>
-              <option>Dr. Usman Ali</option>
-              <option>Dr. Ayesha Noor</option>
-            </select>
-          </label>
-          <label>Appointment date<input type="date" id="appointmentDate" required></label>
-          <label>Appointment time<input type="time" id="appointmentTime" required></label>
-          <label>Reason for visit<input type="text" id="reason" placeholder="e.g. General check-up" required></label>
+<main class="container">
+
+<!-- Dashboard -->
+<section id="dashboardPage" class="page active-page">
+
+    <div class="top-bar">
+        <div>
+            <h1>Clinic Dashboard</h1>
+            <p>Manage patients, doctors and appointments in one place.</p>
         </div>
-        <button class="button" type="submit">Save appointment</button>
-        <p class="form-message" id="formMessage"></p>
-      </form>
-    </section>
 
-    <section class="panel" id="appointments">
-      <div class="section-heading">
-        <div><h2>Appointment records</h2><p class="muted">View and update all booked appointments.</p></div>
-        <input class="search" type="search" id="searchInput" placeholder="Search patient or doctor...">
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Patient</th><th>Phone</th><th>Doctor</th><th>Date & time</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>
-          <tbody id="appointmentTable"></tbody>
-        </table>
-        <p class="empty-message" id="emptyMessage">No appointments found. Add your first appointment above.</p>
-      </div>
-    </section>
+        <button class="btn" onclick="openForm()">
+            + Add Appointment
+        </button>
+    </div>
 
-    <section class="two-columns">
-      <section class="panel" id="patients">
-        <div class="section-heading"><div><h2>Patient records</h2><p class="muted">Patients added through appointments.</p></div></div>
-        <div id="patientList" class="simple-list"></div>
-      </section>
-      <section class="panel" id="doctors">
-        <div class="section-heading"><div><h2>Our doctors</h2><p class="muted">Doctors available at CarePoint Clinic.</p></div></div>
-        <div class="doctor-list">
-          <div class="doctor"><div class="doctor-avatar blue">SA</div><div><strong>Dr. Sarah Ahmed</strong><p>General Physician</p></div></div>
-          <div class="doctor"><div class="doctor-avatar green">UA</div><div><strong>Dr. Usman Ali</strong><p>Cardiologist</p></div></div>
-          <div class="doctor"><div class="doctor-avatar purple">AN</div><div><strong>Dr. Ayesha Noor</strong><p>Dermatologist</p></div></div>
+    <!-- Appointment counter -->
+    <div class="row">
+
+        <div class="card">
+            <p>Total Appointments</p>
+            <h2 id="totalCount">0</h2>
         </div>
-      </section>
-    </section>
-    <footer>CarePoint Clinic Appointment Management System <span>Student project HTML, CSS & JavaScript</span></footer>
-  </main>
-  <script src="script.js"></script>
+
+        <div class="card">
+            <p>Scheduled</p>
+            <h2 id="scheduledCount">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Completed</p>
+            <h2 id="completedCount">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Cancelled</p>
+            <h2 id="cancelledCount">0</h2>
+        </div>
+
+    </div>
+
+
+    <!-- Appointment form -->
+    <div class="box" id="formBox" style="display:none;">
+
+        <div class="top-bar">
+            <h2>Book an Appointment</h2>
+
+            <button class="btn" onclick="closeForm()">
+                Close
+            </button>
+        </div>
+
+        <form id="appointmentForm">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Patient Name</label>
+                    <input type="text" id="patientName"
+                           placeholder="Ahmed Khan" required>
+                </div>
+
+                <div class="field">
+                    <label>Phone Number</label>
+                    <input type="tel" id="patientPhone"
+                           placeholder="03001234567"
+                           pattern="[0-9]{11}" required>
+                </div>
+
+                <div class="field">
+                    <label>Doctor</label>
+
+                    <select id="doctorName" required>
+                        <option value="">Select a doctor</option>
+                        <option>Dr. Sarah Ahmed</option>
+                        <option>Dr. Usman Ali</option>
+                        <option>Dr. Ayesha Noor</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Appointment Date</label>
+                    <input type="date" id="appointmentDate" required>
+                </div>
+
+                <div class="field">
+                    <label>Appointment Time</label>
+                    <input type="time" id="appointmentTime" required>
+                </div>
+
+                <div class="field">
+                    <label>Reason for Visit</label>
+                    <input type="text" id="reason"
+                           placeholder="General check-up" required>
+                </div>
+
+            </div>
+
+            <button class="btn" type="submit">
+                Save Appointment
+            </button>
+
+            <span id="formMessage"></span>
+
+        </form>
+    </div>
+
+
+    <!-- Appointment record -->
+    <div class="box">
+
+        <div class="top-bar">
+            <div>
+                <h2>Appointment Records</h2>
+                <p>Search patients and update appointment statuses.</p>
+            </div>
+
+            <input type="text" id="searchInput"
+                   placeholder="Search patient or doctor..."
+                   style="max-width:240px;"
+                   oninput="renderDashboard()">
+        </div>
+
+        <div class="table-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Phone</th>
+                        <th>Doctor</th>
+                        <th>Date & Time</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Change Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="appointmentTable"></tbody>
+            </table>
+
+        </div>
+
+        <p id="emptyMessage" style="text-align:center;">
+            No appointments found.
+        </p>
+
+    </div>
+
+
+    <!-- atients and octors -->
+    <div class="row">
+
+        <div class="card">
+            <h2>Unique Patients</h2>
+            <p>Patients registered through appointments.</p>
+
+            <div id="patientList"></div>
+        </div>
+
+        <div class="card">
+            <div class="top-bar">
+                <h2>Our Doctors</h2>
+
+                <a onclick="showPage('doctorsPage')"
+                   style="color:#087f8c; cursor:pointer;">
+                    View Profiles →
+                </a>
+            </div>
+
+            <div class="list-item">
+                <strong>Dr. Sarah Ahmed</strong>
+                <p>General Physician</p>
+            </div>
+
+            <div class="list-item">
+                <strong>Dr. Usman Ali</strong>
+                <p>Cardiologist</p>
+            </div>
+
+            <div class="list-item">
+                <strong>Dr. Ayesha Noor</strong>
+                <p>Dermatologist</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- doctor page -->
+<section id="doctorsPage" class="page">
+
+    <div class="top-bar">
+        <div>
+            <h1>Our Medical Specialists</h1>
+            <p>Meet our experienced medical professionals.</p>
+        </div>
+    </div>
+
+    <div class="row">
+
+        <div class="card doc-card">
+            <h2>Dr. Sarah Ahmed</h2>
+            <span class="badge">General Physician</span>
+
+            <p>Specializes in family medicine, seasonal infections
+               and preventive health check-ups.</p>
+
+            <p>
+                <strong>Qualification:</strong> MBBS, FCPS (Medicine)<br>
+                <strong>Experience:</strong> 8+ Years<br>
+                <strong>Timings:</strong> Mon–Fri (09:00 AM – 02:00 PM)<br>
+                <strong>Fee:</strong> Rs. 1,500
+            </p>
+
+            <button class="btn"
+                    onclick="bookWithDoctor('Dr. Sarah Ahmed')">
+                Book Appointment
+            </button>
+        </div>
+
+
+        <div class="card doc-card">
+            <h2>Dr. Usman Ali</h2>
+            <span class="badge">Cardiologist</span>
+
+            <p>Specializes in heart health, blood pressure
+               control and ECG evaluations.</p>
+
+            <p>
+                <strong>Qualification:</strong> MBBS, MD (Cardiology)<br>
+                <strong>Experience:</strong> 12+ Years<br>
+                <strong>Timings:</strong> Mon–Sat (02:00 PM – 07:00 PM)<br>
+                <strong>Fee:</strong> Rs. 2,500
+            </p>
+
+            <button class="btn"
+                    onclick="bookWithDoctor('Dr. Usman Ali')">
+                Book Appointment
+            </button>
+        </div>
+
+
+        <div class="card doc-card">
+            <h2>Dr. Ayesha Noor</h2>
+            <span class="badge">Dermatologist</span>
+
+            <p>Specializes in skin allergies and
+               clinical dermatology.</p>
+
+            <p>
+                <strong>Qualification:</strong> MBBS, FCPS (Dermatology)<br>
+                <strong>Experience:</strong> 6+ Years<br>
+                <strong>Timings:</strong> Tue–Sat (10:00 AM – 04:00 PM)<br>
+                <strong>Fee:</strong> Rs. 2,000
+            </p>
+
+            <button class="btn"
+                    onclick="bookWithDoctor('Dr. Ayesha Noor')">
+                Book Appointment
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- about page -->
+<section id="aboutPage" class="page">
+
+    <div class="top-bar">
+        <div>
+            <h1>About CarePoint Online Clinic</h1>
+            <p>Simple appointment scheduling and patient management.</p>
+        </div>
+    </div>
+
+    <div class="box">
+        <h2>Overview</h2>
+
+        <p style="line-height:1.8;">
+            CarePoint Clinic is an online appointment management
+            system designed to replace manual paper registers.
+            It helps manage appointments, organize patient records
+            and update consultation statuses.
+        </p>
+    </div>
+
+    <div class="row">
+
+        <div class="card">
+            <h2>Clinic Timings</h2>
+
+            <p style="line-height:1.8;">
+                <strong>In-Clinic:</strong> Mon–Sat (09:00 AM – 08:00 PM)<br>
+                <strong>Online:</strong> Mon–Sun (10:00 AM – 10:00 PM)<br>
+                <strong>Sunday:</strong> Emergency Online Consultations
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Contact Details</h2>
+
+            <p style="line-height:1.8;">
+                <strong>Helpline:</strong> +92 (21) 3580-4410<br>
+                <strong>Email:</strong> support@carepointclinic.com<br>
+                <strong>Location:</strong> DHA, Karachi
+            </p>
+
+            <button class="btn" onclick="bookWithDoctor('')">
+                Schedule an Appointment
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<footer>
+    CarePoint Clinic Appointment Management System |
+    Beginner Student Project (HTML, CSS & JavaScript)
+</footer>
+
+
+<script>
+
+// Aaj ki date
+let today = new Date();
+let todayDate = today.getFullYear() + "-" +
+    String(today.getMonth() + 1).padStart(2, "0") + "-" +
+    String(today.getDate()).padStart(2, "0");
+
+document.getElementById("appointmentDate").min = todayDate;
+
+
+// Appointment ki information
+let appointments = [
+    {
+        name: "Hassan Raza",
+        phone: "03001234567",
+        doctor: "Dr. Sarah Ahmed",
+        date: todayDate,
+        time: "09:30",
+        reason: "General check-up",
+        status: "Scheduled"
+    },
+
+    {
+        name: "Mariam Khan",
+        phone: "03111234567",
+        doctor: "Dr. Usman Ali",
+        date: todayDate,
+        time: "10:30",
+        reason: "Heart consultation",
+        status: "Completed"
+    },
+
+    {
+        name: "Ali Ahmed",
+        phone: "03221234567",
+        doctor: "Dr. Ayesha Noor",
+        date: todayDate,
+        time: "11:00",
+        reason: "Skin consultation",
+        status: "Scheduled"
+    }
+];
+
+
+// Navigation ka function
+function showPage(pageId) {
+
+    let pages = document.querySelectorAll(".page");
+
+    for (let i = 0; i < pages.length; i++) {
+        pages[i].classList.remove("active-page");
+    }
+
+    document.getElementById(pageId).classList.add("active-page");
+
+    let links = document.querySelectorAll("nav a");
+
+    for (let i = 0; i < links.length; i++) {
+        links[i].classList.remove("active");
+    }
+
+    document.getElementById("nav-" + pageId).classList.add("active");
+}
+
+
+// open and close form
+function openForm() {
+    document.getElementById("formBox").style.display = "block";
+}
+
+function closeForm() {
+    document.getElementById("formBox").style.display = "none";
+    document.getElementById("formMessage").textContent = "";
+}
+
+
+// Book appointment with selected doctor
+function bookWithDoctor(doctor) {
+
+    showPage("dashboardPage");
+    openForm();
+
+    document.getElementById("doctorName").value = doctor;
+}
+
+
+// Save Appointment
+document.getElementById("appointmentForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("patientName").value.trim();
+    let phone = document.getElementById("patientPhone").value.trim();
+    let doctor = document.getElementById("doctorName").value;
+    let date = document.getElementById("appointmentDate").value;
+    let time = document.getElementById("appointmentTime").value;
+    let reason = document.getElementById("reason").value.trim();
+
+    let message = document.getElementById("formMessage");
+
+    // check if doctor is already booked
+    let alreadyBooked = false;
+
+    for (let i = 0; i < appointments.length; i++) {
+
+        if (
+            appointments[i].doctor === doctor &&
+            appointments[i].date === date &&
+            appointments[i].time === time &&
+            appointments[i].status !== "Cancelled"
+        ) {
+            alreadyBooked = true;
+        }
+    }
+
+    if (alreadyBooked) {
+        message.style.color = "red";
+        message.textContent = "Doctor is already booked at this time!";
+        return;
+    }
+
+    // New Appointment add
+    let newAppointment = {
+        name: name,
+        phone: phone,
+        doctor: doctor,
+        date: date,
+        time: time,
+        reason: reason,
+        status: "Scheduled"
+    };
+
+    appointments.push(newAppointment);
+
+    this.reset();
+
+    message.style.color = "green";
+    message.textContent = "Appointment saved successfully!";
+
+    renderDashboard();
+
+});
+
+
+// Appointment status ka change
+function changeStatus(index, status) {
+
+    appointments[index].status = status;
+
+    renderDashboard();
+}
+
+
+// displaying dashboard information
+function renderDashboard() {
+
+    let table = document.getElementById("appointmentTable");
+    let search = document.getElementById("searchInput").value.toLowerCase();
+
+    table.innerHTML = "";
+
+    let total = appointments.length;
+    let scheduled = 0;
+    let completed = 0;
+    let cancelled = 0;
+    let visible = 0;
+
+    // Loop for all appointments
+    for (let i = 0; i < appointments.length; i++) {
+
+        let app = appointments[i];
+
+        if (app.status === "Scheduled") {
+            scheduled++;
+        }
+
+        if (app.status === "Completed") {
+            completed++;
+        }
+
+        if (app.status === "Cancelled") {
+            cancelled++;
+        }
+
+        // Search Patient or Doctor
+        if (
+            !app.name.toLowerCase().includes(search) &&
+            !app.doctor.toLowerCase().includes(search)
+        ) {
+            continue;
+        }
+
+        visible++;
+
+        // Create Table Row
+        let row = document.createElement("tr");
+
+        let details = [
+            app.name,
+            app.phone,
+            app.doctor,
+            app.date + " (" + app.time + ")",
+            app.reason
+        ];
+
+        for (let j = 0; j < details.length; j++) {
+
+            let cell = document.createElement("td");
+
+            cell.textContent = details[j];
+
+            row.appendChild(cell);
+        }
+
+        // status display
+        let statusCell = document.createElement("td");
+
+        let status = document.createElement("span");
+
+        status.className = "status " + app.status;
+        status.textContent = app.status;
+
+        statusCell.appendChild(status);
+        row.appendChild(statusCell);
+
+
+        // status dropdown
+        let actionCell = document.createElement("td");
+
+        let dropdown = document.createElement("select");
+
+        let options = ["Scheduled", "Completed", "Cancelled"];
+
+        for (let j = 0; j < options.length; j++) {
+
+            let option = document.createElement("option");
+
+            option.value = options[j];
+            option.textContent = options[j];
+
+            dropdown.appendChild(option);
+        }
+
+        dropdown.value = app.status;
+
+        dropdown.onchange = function() {
+            changeStatus(i, this.value);
+        };
+
+        actionCell.appendChild(dropdown);
+        row.appendChild(actionCell);
+
+        table.appendChild(row);
+    }
+
+
+    // Update Dashboard Counters
+    document.getElementById("totalCount").textContent = total;
+    document.getElementById("scheduledCount").textContent = scheduled;
+    document.getElementById("completedCount").textContent = completed;
+    document.getElementById("cancelledCount").textContent = cancelled;
+
+    // Display Message if No Appointments Found
+    if (visible === 0) {
+        document.getElementById("emptyMessage").style.display = "block";
+    } else {
+        document.getElementById("emptyMessage").style.display = "none";
+    }
+
+    renderPatients();
+}
+
+
+// unique patients display
+function renderPatients() {
+
+    let patientList = document.getElementById("patientList");
+
+    patientList.innerHTML = "";
+
+    let phoneNumbers = [];
+
+    for (let i = 0; i < appointments.length; i++) {
+
+        let patient = appointments[i];
+
+        if (!phoneNumbers.includes(patient.phone)) {
+
+            phoneNumbers.push(patient.phone);
+
+            let item = document.createElement("div");
+
+            item.className = "list-item";
+
+            let name = document.createElement("strong");
+            name.textContent = patient.name;
+
+            let phone = document.createElement("p");
+            phone.textContent = patient.phone;
+
+            item.appendChild(name);
+            item.appendChild(phone);
+
+            patientList.appendChild(item);
+        }
+    }
+}
+
+
+// dashboard
+renderDashboard();
+
+</script>
+
 </body>
 </html>

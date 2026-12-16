@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePoint Clinic | Appointment Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#"><span class="logo-icon">+</span> CarePoint</a>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#appointments">Appointments</a>
+      <a href="#patients">Patients</a>
+      <a href="#doctors">Doctors</a>
+    </nav>
+    <span class="admin">Admin</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome" id="dashboard">
+      <div>
+        <p class="small-label">CLINIC MANAGEMENT SYSTEM</p>
+        <h1>Clinic dashboard</h1>
+        <p class="muted">Manage patients, doctors and appointments in one place.</p>
+      </div>
+      <button class="button" id="showFormButton">+ Add appointment</button>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card"><p>Total appointments</p><h2 id="totalCount">0</h2></article>
+      <article class="stat-card"><p>Scheduled</p><h2 id="scheduledCount">0</h2></article>
+      <article class="stat-card"><p>Completed</p><h2 id="completedCount">0</h2></article>
+      <article class="stat-card"><p>Cancelled</p><h2 id="cancelledCount">0</h2></article>
+    </section>
+
+    <section class="panel form-panel" id="appointmentFormSection">
+      <div class="section-heading">
+        <div><h2>Book an appointment</h2><p class="muted">Enter the patient and appointment details below.</p></div>
+        <button class="close-button" id="hideFormButton" aria-label="Hide form">×</button>
+      </div>
+      <form id="appointmentForm">
+        <div class="form-grid">
+          <label>Patient name<input type="text" id="patientName" placeholder="e.g. Ahmed Khan" required></label>
+          <label>Phone number<input type="tel" id="patientPhone" placeholder="e.g. 03001234567" required></label>
+          <label>Doctor
+            <select id="doctorName" required>
+              <option value="">Select a doctor</option>
+              <option>Dr. Sarah Ahmed</option>
+              <option>Dr. Usman Ali</option>
+              <option>Dr. Ayesha Noor</option>
+            </select>
+          </label>
+          <label>Appointment date<input type="date" id="appointmentDate" required></label>
+          <label>Appointment time<input type="time" id="appointmentTime" required></label>
+          <label>Reason for visit<input type="text" id="reason" placeholder="e.g. General check-up" required></label>
+        </div>
+        <button class="button" type="submit">Save appointment</button>
+        <p class="form-message" id="formMessage"></p>
+      </form>
+    </section>
+
+    <section class="panel" id="appointments">
+      <div class="section-heading">
+        <div><h2>Appointment records</h2><p class="muted">View and update all booked appointments.</p></div>
+        <input class="search" type="search" id="searchInput" placeholder="Search patient or doctor...">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Patient</th><th>Phone</th><th>Doctor</th><th>Date & time</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="appointmentTable"></tbody>
+        </table>
+        <p class="empty-message" id="emptyMessage">No appointments found. Add your first appointment above.</p>
+      </div>
+    </section>
+
+    <section class="two-columns">
+      <section class="panel" id="patients">
+        <div class="section-heading"><div><h2>Patient records</h2><p class="muted">Patients added through appointments.</p></div></div>
+        <div id="patientList" class="simple-list"></div>
+      </section>
+      <section class="panel" id="doctors">
+        <div class="section-heading"><div><h2>Our doctors</h2><p class="muted">Doctors available at CarePoint Clinic.</p></div></div>
+        <div class="doctor-list">
+          <div class="doctor"><div class="doctor-avatar blue">SA</div><div><strong>Dr. Sarah Ahmed</strong><p>General Physician</p></div></div>
+          <div class="doctor"><div class="doctor-avatar green">UA</div><div><strong>Dr. Usman Ali</strong><p>Cardiologist</p></div></div>
+          <div class="doctor"><div class="doctor-avatar purple">AN</div><div><strong>Dr. Ayesha Noor</strong><p>Dermatologist</p></div></div>
+        </div>
+      </section>
+    </section>
+    <footer>CarePoint Clinic Appointment Management System <span>Student project HTML, CSS & JavaScript</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
